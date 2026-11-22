@@ -128,10 +128,6 @@
 
             taps = [
               {
-                name = "abue-ammar/tinycast";
-                trusted = true;
-              }
-              {
                 name = "stablyai/orca";
                 trusted = true;
               }
@@ -156,7 +152,7 @@
               "orbstack"
               "stablyai/orca/orca"
               "proton-pass"
-              "abue-ammar/tinycast/tinycast"
+              "tinycast"
               "slack"
               "tailscale-app"
               "thebrowsercompany-dia" # なぜかダウンロードできない
