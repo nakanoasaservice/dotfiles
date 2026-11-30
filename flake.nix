@@ -14,8 +14,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-secure-enclave-key = {
-      url = "github:ryoppippi/nix-secure-enclave-key";
+    secure-enclave-key = {
+      url = "github:x-ryoppippi/secure-enclave-key";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -41,7 +41,7 @@
       nix-darwin,
       nixpkgs,
       home-manager,
-      nix-secure-enclave-key,
+      secure-enclave-key,
       fish-ghq,
       nix-env-fish,
       fish-cdf,
@@ -177,7 +177,7 @@
             home-manager.backupFileExtension = "bak";
 
             home-manager.users.${username} = {
-              imports = [ nix-secure-enclave-key.homeManagerModules.default ];
+              imports = [ secure-enclave-key.homeManagerModules.default ];
 
               # fish defaults this to true, but man.package is null on Darwin.
               programs.man.generateCaches = false;

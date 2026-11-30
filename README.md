@@ -58,27 +58,27 @@ sudo darwin-rebuild switch --flake .#nakano-mbp
 
 ## SSH鍵・Git署名鍵をGitHubに登録（初回のみ）
 
-`programs.nix-secure-enclave-key` により、Secure Enclave（Touch ID チップ）で保護されたSSH鍵をGit署名・GitHubへのpush両方に使っています。鍵自体は `darwin-rebuild switch` 時に自動生成されますが、**GitHubへの登録は書き込み操作のため自動化しておらず、初回セットアップ時に手動で実行する必要があります**。
+`programs.secure-enclave-key` により、Secure Enclave（Touch ID チップ）で保護されたSSH鍵をGit署名・GitHubへのpush両方に使っています。鍵自体は `darwin-rebuild switch` 時に自動生成されますが、**GitHubへの登録は書き込み操作のため自動化しておらず、初回セットアップ時に手動で実行する必要があります**。
 
 ```bash
 # 1. darwin-rebuild switch 適用後、鍵が作られたか確認
-nix-secure-enclave-key doctor
-nix-secure-enclave-key pub
+secure-enclave-key doctor
+secure-enclave-key pub
 
 # 2. gh に鍵管理スコープを付与（このスコープが無いと登録APIが呼べない）
 gh auth refresh --hostname github.com --scopes admin:ssh_signing_key,admin:public_key
 
 # 3. GitHubに登録（認証用・署名用の両方を一度に登録）
-nix-secure-enclave-key github add --type both
+secure-enclave-key github add --type both
 
 # 4. 動作確認
 ssh -T git@github.com
 git commit --allow-empty -m "test signed commit" && git log --show-signature -1
 ```
 
-- `nix-secure-enclave-key` は macOS の CryptoTokenKit / Secure Enclave を直接使うため、秘密鍵の実体はチップの外に一度も出ません。`~/.ssh/id_enclave_key` は鍵そのものではなく、どのSecure Enclave identityを使うかを示す非秘密の参照ファイルです（削除すると設定が壊れるので消さないこと）。
+- `secure-enclave-key` は macOS の CryptoTokenKit / Secure Enclave を直接使うため、秘密鍵の実体はチップの外に一度も出ません。`~/.ssh/id_enclave_key` は鍵そのものではなく、どのSecure Enclave identityを使うかを示す非秘密の参照ファイルです（削除すると設定が壊れるので消さないこと）。
 - 以前使っていた [Secretive](https://github.com/maxgoedjen/secretive) は動作確認後に廃止し、この鍵に一本化しています。
-- 詳細: [ryoppippi/nix-secure-enclave-key](https://github.com/ryoppippi/nix-secure-enclave-key)
+- 詳細: [x-ryoppippi/secure-enclave-key](https://github.com/x-ryoppippi/secure-enclave-key)
 
 ## flake の入力を更新
 
