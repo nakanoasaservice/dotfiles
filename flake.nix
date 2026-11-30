@@ -182,7 +182,7 @@
               # fish defaults this to true, but man.package is null on Darwin.
               programs.man.generateCaches = false;
 
-              programs.nix-secure-enclave-key = {
+              programs.secure-enclave-key = {
                 enable = true;
                 identities.github = {
                   keyFile = "~/.ssh/id_enclave_key";
