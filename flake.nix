@@ -14,10 +14,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-secure-enclave-key = {
-      url = "github:ryoppippi/nix-secure-enclave-key";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Cachix のビルド済みパッケージを使うため、nixpkgs は follows しない。
+    # follows すると自分の nixpkgs でビルドし直すことになり、キャッシュに当たらない。
+    nix-secure-enclave-key.url = "github:ryoppippi/nix-secure-enclave-key";
 
     fish-ghq = {
       url = "github:decors/fish-ghq";
@@ -69,6 +68,12 @@
 
           # Necessary for using flakes on this system.
           nix.settings.experimental-features = "nix-command flakes";
+
+          # secure-enclave-key のビルド済みパッケージ（Swift ツールチェーンのビルドを省く）。
+          nix.settings.extra-substituters = [ "https://ryoppippi.cachix.org" ];
+          nix.settings.extra-trusted-public-keys = [
+            "ryoppippi.cachix.org-1:b2LbtWNvJeL/qb1B6TYOMK+apaCps4SCbzlPRfSQIms="
+          ];
 
           # Enable alternative shell support in nix-darwin.
           programs.fish.enable = true;
