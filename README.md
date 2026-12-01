@@ -54,7 +54,14 @@ sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#nakano-mbp
 sudo darwin-rebuild switch --flake .#nakano-mbp
 ```
 
-`nakano-mbp` は `flake.nix` のホスト名（darwinSystem の名前）に合わせています。設定を変えたらいつでも上記で再適用できます。
+`.#` のあとは `flake.nix` の `darwinConfigurations` の名前で、マシンごとに使い分けます。
+
+| マシン | 設定名 | ユーザー |
+|---|---|---|
+| MacBook Pro | `nakano-mbp` | `nakano` |
+| Mac mini | `influlab` | `influlab` |
+
+設定はすべて共通で、違うのはユーザー名だけです。2 回目以降は `--flake .` だけでも、今のホスト名と同じ名前の設定が自動で選ばれます。設定を変えたらいつでも上記で再適用できます。
 
 ## SSH鍵・Git署名鍵をGitHubに登録（初回のみ）
 
