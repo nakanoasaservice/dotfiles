@@ -47,8 +47,6 @@
       fish-cdf,
     }:
     let
-      hostname = "nakano-mbp";
-      username = "nakano";
       gitName = "Nakano as a Service";
       gitEmail = "nakanoasaservice@gmail.com";
 
@@ -59,6 +57,7 @@
       };
 
       configuration =
+        username:
         { pkgs, ... }:
         {
           # List packages installed in system profile. To search by name, run:
@@ -161,154 +160,162 @@
             ];
           };
         };
+      mkDarwin =
+        { username }:
+        nix-darwin.lib.darwinSystem {
+          inherit system pkgs;
+          modules = [
+            (configuration username)
+            home-manager.darwinModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+
+              home-manager.backupFileExtension = "bak";
+
+              home-manager.users.${username} = {
+                imports = [ secure-enclave-key.homeManagerModules.default ];
+
+                # fish defaults this to true, but man.package is null on Darwin.
+                programs.man.generateCaches = false;
+
+                programs.secure-enclave-key = {
+                  enable = true;
+                  identities.github = {
+                    keyFile = "~/.ssh/id_enclave_key";
+                  };
+                  signingIdentity = "github";
+                };
+
+                programs.fish = {
+                  enable = true;
+                  shellInit = ''
+                    string match -q "$TERM_PROGRAM" cursor
+                      and . (/usr/local/bin/cursor --locate-shell-integration-path fish)
+
+                    /etc/profiles/per-user/${username}/bin/mise activate fish | source
+                  '';
+
+                  shellAliases = {
+                    vim = "fresh";
+                    f = "open .";
+                  };
+
+                  plugins = [
+                    {
+                      name = "fish-bd";
+                      src = pkgs.fishPlugins.fish-bd.src;
+                    }
+                    {
+                      name = "tide";
+                      src = pkgs.fishPlugins.tide.src;
+                    }
+                    {
+                      name = "fish-ghq";
+                      src = fish-ghq;
+                    }
+                    {
+                      name = "nix-env.fish";
+                      src = nix-env-fish;
+                    }
+                    {
+                      name = "fish-cdf";
+                      src = fish-cdf;
+                    }
+                  ];
+                };
+
+                programs.fresh-editor = {
+                  enable = true;
+                  defaultEditor = true;
+                };
+
+                programs.gh = {
+                  enable = true;
+                  gitCredentialHelper.enable = true;
+                };
+
+                programs.git = {
+                  enable = true;
+
+                  ignores = [
+                    "**/.claude/settings.local.json"
+                  ];
+
+                  signing = {
+                    format = "ssh";
+                    signByDefault = true;
+                  };
+
+                  settings = {
+                    user = {
+                      name = gitName;
+                      email = gitEmail;
+                    };
+
+                    core.ignorecase = false;
+
+                    diff.tool = "difftastic";
+
+                    difftool = {
+                      prompt = false;
+                      difftastic.cmd = "${pkgs.difftastic}/bin/difft \"$LOCAL\" \"$REMOTE\"";
+                    };
+
+                    pager.difftool = true;
+                  };
+                };
+
+                programs.ssh = {
+                  enable = true;
+                  enableDefaultConfig = false;
+                  includes = [ "~/.orbstack/ssh/config" ];
+                };
+
+                home = {
+                  stateVersion = "26.05";
+                  username = username;
+                  homeDirectory = "/Users/${username}";
+
+                  sessionPath = [ "$HOME/.moon/bin" ];
+
+                  packages = with pkgs; [
+                    ast-grep
+                    bat
+                    bombardier
+                    difftastic
+                    cmake
+                    eza
+                    fd
+                    fzf
+                    ghq
+                    gnupg
+                    google-cloud-sdk
+                    ijq
+                    jq
+                    mise
+                    nixd
+                    nixfmt
+                    nushell
+                    qrencode
+                    ripgrep
+                    tldr
+                    zellij
+                  ];
+                };
+              };
+            }
+          ];
+        };
     in
     {
       # Build darwin flake using:
-      # $ darwin-rebuild build --flake .#nakano-mbp
-      darwinConfigurations.${hostname} = nix-darwin.lib.darwinSystem {
-        inherit system pkgs;
-        modules = [
-          configuration
-          home-manager.darwinModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-
-            home-manager.backupFileExtension = "bak";
-
-            home-manager.users.${username} = {
-              imports = [ secure-enclave-key.homeManagerModules.default ];
-
-              # fish defaults this to true, but man.package is null on Darwin.
-              programs.man.generateCaches = false;
-
-              programs.secure-enclave-key = {
-                enable = true;
-                identities.github = {
-                  keyFile = "~/.ssh/id_enclave_key";
-                };
-                signingIdentity = "github";
-              };
-
-              programs.fish = {
-                enable = true;
-                shellInit = ''
-                  string match -q "$TERM_PROGRAM" cursor
-                    and . (/usr/local/bin/cursor --locate-shell-integration-path fish)
-                  
-                  /etc/profiles/per-user/${username}/bin/mise activate fish | source
-                '';
-
-                shellAliases = {
-                  vim = "fresh";
-                  f = "open .";
-                };
-
-                plugins = [
-                  {
-                    name = "fish-bd";
-                    src = pkgs.fishPlugins.fish-bd.src;
-                  }
-                  {
-                    name = "tide";
-                    src = pkgs.fishPlugins.tide.src;
-                  }
-                  {
-                    name = "fish-ghq";
-                    src = fish-ghq;
-                  }
-                  {
-                    name = "nix-env.fish";
-                    src = nix-env-fish;
-                  }
-                  {
-                    name = "fish-cdf";
-                    src = fish-cdf;
-                  }
-                ];
-              };
-
-              programs.fresh-editor = {
-                enable = true;
-                defaultEditor = true;
-              };
-
-              programs.gh = {
-                enable = true;
-                gitCredentialHelper.enable = true;
-              };
-
-              programs.git = {
-                enable = true;
-
-                ignores = [
-                  "**/.claude/settings.local.json"
-                ];
-
-                signing = {
-                  format = "ssh";
-                  signByDefault = true;
-                };
-
-                settings = {
-                  user = {
-                    name = gitName;
-                    email = gitEmail;
-                  };
-
-                  core.ignorecase = false;
-
-                  diff.tool = "difftastic";
-
-                  difftool = {
-                    prompt = false;
-                    difftastic.cmd = "${pkgs.difftastic}/bin/difft \"$LOCAL\" \"$REMOTE\"";
-                  };
-
-                  pager.difftool = true;
-                };
-              };
-
-              programs.ssh = {
-                enable = true;
-                enableDefaultConfig = false;
-                includes = [ "~/.orbstack/ssh/config" ];
-              };
-
-              home = {
-                stateVersion = "26.05";
-                username = username;
-                homeDirectory = "/Users/${username}";
-
-                sessionPath = [ "$HOME/.moon/bin" ];
-
-                packages = with pkgs; [
-                  ast-grep
-                  bat
-                  bombardier
-                  difftastic
-                  cmake
-                  eza
-                  fd
-                  fzf
-                  ghq
-                  gnupg
-                  google-cloud-sdk
-                  ijq
-                  jq
-                  mise
-                  nixd
-                  nixfmt
-                  nushell
-                  qrencode
-                  ripgrep
-                  tldr
-                  zellij
-                ];
-              };
-            };
-          }
-        ];
+      # $ darwin-rebuild build --flake .#<hostname>
+      darwinConfigurations = {
+        # MacBook Pro
+        nakano-mbp = mkDarwin { username = "nakano"; };
+        # Mac mini
+        influlab = mkDarwin { username = "influlab"; };
       };
     };
 }
