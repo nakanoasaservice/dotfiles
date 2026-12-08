@@ -145,7 +145,7 @@
               "chatgpt"
               "claude"
               "coteditor"
-              "cursor"
+              "grok-build-app"
               "google-chrome"
               "discord"
               "drawio"
@@ -201,7 +201,7 @@
                   enable = true;
                   shellInit = ''
                     string match -q "$TERM_PROGRAM" cursor
-                      and . (/usr/local/bin/cursor --locate-shell-integration-path fish)
+                      and . (/opt/homebrew/bin/cursor --locate-shell-integration-path fish)
 
                     /etc/profiles/per-user/${username}/bin/mise activate fish | source
                   '';
