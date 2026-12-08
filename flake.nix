@@ -160,6 +160,7 @@
               "orbstack"
               "stablyai/orca/orca"
               "proton-pass"
+              "rex-app"
               "tinycast"
               "slack"
               "tailscale-app"
