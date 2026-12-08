@@ -108,6 +108,7 @@
               "notion"
               "orbstack"
               "raycast"
+              "rex-app"
               "slack"
               "tailscale"
               # "thebrowsercompany-dia" # なぜかダウンロードできない
