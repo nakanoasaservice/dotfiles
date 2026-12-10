@@ -146,7 +146,8 @@
         "nix-darwin": "nix-darwin",
         "nix-env-fish": "nix-env-fish",
         "nixpkgs": "nixpkgs",
-        "secure-enclave-key": "secure-enclave-key"
+        "secure-enclave-key": "secure-enclave-key",
+        "time-machine-excluder": "time-machine-excluder"
       }
     },
     "secure-enclave-key": {
@@ -167,6 +168,26 @@
       "original": {
         "owner": "x-ryoppippi",
         "repo": "secure-enclave-key",
+        "type": "github"
+      }
+    },
+    "time-machine-excluder": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796911841,
+        "narHash": "sha256-K9ZH6nwPelHdNi7tTwgeP1N3GLSSSIsa0SgVsOZ7SU8=",
+        "owner": "nakanoasaservice",
+        "repo": "time-machine-excluder",
+        "rev": "dc1deccbefe4eb422879692b6881891c2de8d46a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nakanoasaservice",
+        "repo": "time-machine-excluder",
         "type": "github"
       }
     }

@@ -19,6 +19,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    time-machine-excluder = {
+      url = "github:nakanoasaservice/time-machine-excluder";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     fish-ghq = {
       url = "github:decors/fish-ghq";
       flake = false;
@@ -42,6 +47,7 @@
       nixpkgs,
       home-manager,
       secure-enclave-key,
+      time-machine-excluder,
       fish-ghq,
       nix-env-fish,
       fish-cdf,
@@ -183,10 +189,23 @@
               home-manager.backupFileExtension = "bak";
 
               home-manager.users.${username} = {
-                imports = [ secure-enclave-key.homeManagerModules.default ];
+                imports = [
+                  secure-enclave-key.homeManagerModules.default
+                  time-machine-excluder.homeManagerModules.default
+                ];
 
                 # fish defaults this to true, but man.package is null on Darwin.
                 programs.man.generateCaches = false;
+
+                # node_modules や target などを Time Machine のバックアップから外す。
+                # まず Mac mini (influlab) だけで使う。
+                services.time-machine-excluder = {
+                  enable = username == "influlab";
+                  settings.roots = [
+                    "~/codes"
+                    "~/ghq"
+                  ];
+                };
 
                 programs.secure-enclave-key = {
                   enable = true;
