@@ -199,9 +199,8 @@
                 programs.man.generateCaches = false;
 
                 # node_modules や target などを Time Machine のバックアップから外す。
-                # まず Mac mini (influlab) だけで使う。
                 services.time-machine-excluder = {
-                  enable = username == "influlab";
+                  enable = true;
                   settings.roots = [
                     "~/codes"
                     "~/ghq"
