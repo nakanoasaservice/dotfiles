@@ -150,6 +150,7 @@
             casks = [
               "chatgpt"
               "claude"
+              "cloudflare-warp"
               "coteditor"
               "grok-build-app"
               "google-chrome"
