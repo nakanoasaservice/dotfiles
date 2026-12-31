@@ -178,11 +178,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796913189,
-        "narHash": "sha256-iTKtUe083eoy1kRcfJmifsRONzlMvvYQ4lLbehuu42c=",
+        "lastModified": 1796922035,
+        "narHash": "sha256-05Nir7LmMc3SF8mTY3XmZmR3j4obkaa7I6R+ZmEtYRI=",
         "owner": "nakanoasaservice",
         "repo": "time-machine-excluder",
-        "rev": "7550da9de3db8bc05f1918d32e78063b9b1c1ce0",
+        "rev": "98bab98f0caa11ea89159c31efd7075f7b5d595e",
         "type": "github"
       },
       "original": {
